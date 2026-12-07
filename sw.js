@@ -1,5 +1,5 @@
 // Offline copy of the app: serve from cache at once, refresh the cache from the network in the background.
-const CACHE = "budget-v1";
+const CACHE = "budget-v2";   // 12-07 v2: bump on every change, or installed phones keep the old copy one extra open
 const FILES = ["./", "index.html", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
