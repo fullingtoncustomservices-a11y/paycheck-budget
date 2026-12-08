@@ -13,17 +13,19 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Paycheck Budget Tracker</title>
 <style>
-:root{--bg:#f6f1ea;--card:#fff;--ink:#2e2a26;--soft:#7a716a;--line:#e8e0d6;--acc:#2f6f9f;--acc2:#e0a352;--ok:#5f9c84;--warn:#c8504f;--tint:#eef4f9;--okd:#3d7a63;--warnd:#b0403f;--r:18px;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1b19;--card:#292623;--ink:#f1ece6;--soft:#b3aaa1;--line:#3b3733;--tint:#24313b;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#1d1b19;--card:#292623;--ink:#f1ece6;--soft:#b3aaa1;--line:#3b3733;--tint:#24313b;color-scheme:dark}
+:root{--bg:#f6f1ea;--card:#fff;--ink:#2e2a26;--soft:#7a716a;--line:#e8e0d6;--acc:#2f6f9f;--acc2:#e0a352;--ok:#5f9c84;--warn:#c8504f;--tint:#eef4f9;--okd:#3d7a63;--warnd:#b0403f;--ring:#8f867d;--acct:#2f6f9f;--r:18px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1b19;--card:#292623;--ink:#f1ece6;--soft:#b3aaa1;--line:#3b3733;--tint:#24313b;--ring:#8e867e;--acct:#9ac6e8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d1b19;--card:#292623;--ink:#f1ece6;--soft:#b3aaa1;--line:#3b3733;--tint:#24313b;--ring:#8e867e;--acct:#9ac6e8;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .big main,.big nav,.big dialog{zoom:1.15}
-main{max-width:720px;margin:0 auto;padding:16px 16px 96px;position:relative}
-h1{font-size:22px;margin:4px 0 2px;padding-right:44px}h2{font-size:18px;margin:0 0 10px}
+main{max-width:720px;margin:0 auto;padding:16px 16px calc(112px + env(safe-area-inset-bottom));position:relative}
+html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:22px;margin:4px 0 2px;padding-right:44px}h2{font-size:18px;margin:0 0 10px;text-wrap:balance}
+p,.small,.note,.sub,label.tog{text-wrap:pretty}
 .sub{color:var(--soft);font-size:14px;margin:0 0 14px;padding-right:44px}
 .gear{position:absolute;top:10px;right:10px;background:none;color:var(--soft);font-size:26px;line-height:1;padding:8px}
-.gear.on{color:var(--acc)}
+.gear.on{color:var(--acct)}
 .card{background:var(--card);border-radius:var(--r);padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .hero{background:var(--acc);color:#fff;text-align:center;padding:22px 16px}
 .hero .big{font-size:46px;font-weight:800;letter-spacing:-1px;margin:4px 0}
@@ -37,15 +39,17 @@ h1{font-size:22px;margin:4px 0 2px;padding-right:44px}h2{font-size:18px;margin:0
 .tap{cursor:pointer}
 .small{font-size:13px;color:var(--soft)}
 .amt{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.amt.owe{text-align:right}.amt.owe em{display:block;font-style:normal;font-weight:400;font-size:13px;color:var(--soft)}
 .late{color:var(--warn)}.done{color:var(--soft);text-decoration:line-through}
-.chk{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:18px;color:#fff;cursor:pointer;flex:none}
+.chk{width:34px;height:34px;border-radius:50%;border:2px solid var(--ring);background:var(--card);padding:0;display:grid;place-items:center;line-height:0;color:#fff;cursor:pointer;flex:none}
+.chk svg{display:block}
 .chk.on{background:var(--ok);border-color:var(--ok)}
 .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px;position:relative}
 .bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
 .bar i.over{background:var(--warn)}
 .bar s{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
 button,.btn{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
-button.ghost{background:var(--tint);color:var(--acc)}
+button.ghost{background:var(--tint);color:var(--acct)}
 button.del{background:none;color:var(--soft);padding:6px 8px;font-size:18px}
 button.afford{display:block;width:100%;margin:0 0 14px;background:var(--acc2);color:#2e2a26;font-size:17px;padding:14px 16px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -54,12 +58,12 @@ label.tog{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:15
 input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 input[type=checkbox]{width:24px;height:24px;margin:0;flex:none;accent-color:var(--acc)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.three{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;align-items:end}
+.three{display:grid;grid-template-columns:1.35fr 1fr 1.25fr;gap:8px;align-items:end}
 .three label{white-space:nowrap}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;align-items:flex-start;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;max-width:140px;background:none;color:var(--soft);padding:8px 2px;font-size:12px;font-weight:600}
 nav button span{display:block;font-size:20px}
-nav button.on{color:var(--acc)}
+nav button.on{color:var(--acct)}
 nav .fab{flex:none;width:58px;height:58px;margin:-20px 4px 0;border-radius:50%;font-size:32px;line-height:1;padding:0;color:#fff;background:var(--acc2);box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .empty{color:var(--soft);text-align:center;padding:14px 0}
 dialog{border:0;border-radius:var(--r);padding:18px;width:min(92vw,420px);background:var(--card);color:var(--ink)}
@@ -70,18 +74,18 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .note{background:var(--tint);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
 .note.no{background:var(--warn);color:#fff}
 .seg{display:flex;background:var(--tint);border-radius:12px;padding:3px;margin:0 0 14px}
-.seg button{flex:1;background:none;color:var(--acc);padding:9px 6px;border-radius:10px}
+.seg button{flex:1;background:none;color:var(--acct);padding:9px 6px;border-radius:10px}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .mhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
 .mhead b{font-size:16px}
-.mhead button{background:var(--tint);color:var(--acc);padding:6px 14px;font-size:18px;line-height:1}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.mhead button{background:var(--tint);color:var(--acct);padding:6px 14px;font-size:18px;line-height:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;margin:0 -12px}
 .cal .dow{font-size:12px;color:var(--soft);font-weight:600;padding:2px 0}
-.cal .d{min-height:50px;border-radius:10px;background:var(--tint);padding:3px 2px;font-size:11px;display:flex;flex-direction:column;align-items:stretch;gap:2px;overflow:hidden}
+.cal .d{min-height:50px;border-radius:10px;background:var(--tint);padding:3px 1px;font-size:11px;display:flex;flex-direction:column;align-items:stretch;gap:2px;overflow:hidden}
 .cal .d.out{background:none}
 .cal .d.now{box-shadow:inset 0 0 0 2px var(--acc)}
 .cal .n{font-weight:700;font-size:13px}
-.cal .b{font-size:10px;line-height:1.2;border-radius:6px;padding:2px 3px;background:var(--acc);color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal .b{font-size:8px;line-height:1.2;letter-spacing:-.2px;border-radius:5px;padding:2px 0;background:var(--acc);color:#fff;font-weight:600;overflow-wrap:anywhere}
 .cal .b.paid{background:var(--okd)}.cal .b.late{background:var(--warnd)}
 .cal .v{font-size:11px;font-weight:700}
 .hb{display:flex;align-items:center;gap:8px;padding:6px 0}
@@ -254,6 +258,7 @@ function hero(p, f) {
   <div class="big">${money(f.left)}</div><div class="pills"><span class="pill">${dleft} day${dleft === 1 ? "" : "s"} to payday</span>
   <span class="pill">${f.left > 0 && dleft > 0 ? money(f.left / dleft) + " a day" : "Next payday " + esc(short(p.end))}</span></div></div>`;
 }
+const TICK = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5.5 12.5l4.3 4.3L18.5 7.8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const affordBtn = () => `<button class="afford" onclick="afford()">Can I afford this?</button>`;
 function home() {
   const c = current();
@@ -304,7 +309,7 @@ function nudge() {                                 // a phone can clear a site's
 const line = (t, n) => `<div class="row"><div class="grow">${esc(t)}</div><div class="amt">${n < 0 ? "- " + money(-n) : money(n)}</div></div>`;
 function billRow(b) {
   const on = !!S.paid[b.key], late = !on && b.due < today();
-  return `<div class="row"><button class="chk ${on ? "on" : ""}" aria-label="Mark paid" onclick="togglePaid('${b.key}')">${on ? "&#10003;" : ""}</button>
+  return `<div class="row"><button class="chk ${on ? "on" : ""}" aria-label="Mark paid" onclick="togglePaid('${b.key}')">${on ? TICK : ""}</button>
   <div class="grow"><b class="${on ? "done" : ""}">${esc(b.bill.name)}</b><span class="small ${late ? "late" : ""}">${late ? "Late: was due " : "Due "}${esc(short(b.due))}</span></div><div class="amt ${on ? "done" : ""}">${money(b.bill.amt)}</div></div>`;
 }
 function upcomingBills() {
@@ -417,10 +422,10 @@ function goalsView() {
   const c = current(), put = c ? c.put : {};
   const block = (title, arr, kind) => `<div class="card"><h2>${title}</h2>${arr.length ? arr.map(g => {
     const done = Math.min(g.total, c ? put[g.id] : 0), pct = g.total ? Math.min(100, done / g.total * 100) : 0;
-    return `<div class="row"><div class="grow tap" onclick="editGoal('${kind}','${g.id}')"><b>${esc(g.name)}</b><span class="small">${kind === "goal" ? money(done) + " set aside of " + money(g.total) : money(done) + " paid of " + money(g.total)}, ${money(g.each)} each paycheck${g.each > 0 && done < g.total ? ", about " + Math.ceil(r2(g.total - done) / g.each) + " more paychecks" : done >= g.total && g.total ? ", done!" : ""}</span>
-    <div class="bar"><i style="width:${pct}%"></i></div></div><button class="del" aria-label="Delete" onclick="delGoal('${kind}','${g.id}')">&times;</button></div>`;
+    return `<div class="row"><div class="grow tap" onclick="editGoal('${kind}','${g.id}')"><b>${esc(g.name)}</b><span class="small">${kind === "goal" ? money(done) + " set aside of " + money(g.total) : money(done) + " paid of " + money(g.total)}, ${money(g.each)} each paycheck${g.each > 0 && done < g.total ? ", about " + (n => n + " more paycheck" + (n === 1 ? "" : "s"))(Math.ceil(r2(g.total - done) / g.each)) : done >= g.total && g.total ? ", done!" : ""}</span>
+    <div class="bar"><i style="width:${pct}%"></i></div></div>${kind === "debt" ? `<div class="amt owe">${money(r2(g.total - done))}<em>left</em></div>` : ""}<button class="del" aria-label="Delete" onclick="delGoal('${kind}','${g.id}')">&times;</button></div>`;
   }).join("") : `<div class="empty">None yet.</div>`}
-  <div class="three" style="margin-top:10px"><div><label>${kind === "goal" ? "Goal" : "Debt"}</label><input id="${kind}n" placeholder="${kind === "goal" ? "Car fund" : "Credit card"}"></div><div><label>${kind === "goal" ? "Goal total" : "Balance"}</label><input id="${kind}t" inputmode="decimal"></div><div><label>Each check</label><input id="${kind}e" inputmode="decimal"></div></div>
+  <div class="three" style="margin-top:10px"><div><label>${kind === "goal" ? "Goal" : "Debt"}</label><input id="${kind}n" placeholder="${kind === "goal" ? "Car fund" : "Credit card"}"></div><div><label>${kind === "goal" ? "Goal total" : "Balance"}</label><input id="${kind}t" inputmode="decimal"></div><div><label>Each paycheck</label><input id="${kind}e" inputmode="decimal"></div></div>
   <div class="btns" style="margin-top:10px"><button onclick="addGoal('${kind}')">Add</button></div></div>`;
   return `<h1>Goals</h1><p class="sub">The amount you put in each paycheck comes out of what's safe to spend, so you never spend it by accident. Once a goal is reached, it stops.</p>${block("Savings goals", shown(S.goals), "goal")}${block("Debts to pay off", shown(S.debts), "debt")}`;
 }
@@ -432,7 +437,7 @@ function setupView(first) {
   <div class="two"><div><label>First payday to track</label><input id="sd" type="date" value="${S.payday}"></div><div><label>Take-home pay</label><input id="sp" inputmode="decimal" value="${S.pay || ""}" placeholder="0.00"></div></div>
   <label>Money in your account before that payday</label><input id="sb" inputmode="decimal" value="${S.balance || ""}" placeholder="0.00">
   <div class="note">Pick your most recent payday to start today.</div></div>
-  <div class="card"><h2>Spending plan for each paycheck</h2>${S.cats.map((k, i) => `<div class="two" style="align-items:end"><div><label>Category</label><input data-cn="${i}" value="${esc(k.name)}"></div><div><label>Plan</label><input data-cp="${i}" inputmode="decimal" value="${k.plan || ""}" placeholder="0.00"></div></div>`).join("")}
+  <div class="card"><h2>Spending plan for each paycheck</h2>${first ? `<p class="small" style="margin:-4px 0 4px">Optional: fill it in now or later in Settings.</p>` : ""}${S.cats.map((k, i) => `<div class="two" style="align-items:end"><div><label>Category</label><input data-cn="${i}" value="${esc(k.name)}"></div><div><label>Plan</label><input data-cp="${i}" inputmode="decimal" value="${k.plan || ""}" placeholder="0.00"></div></div>`).join("")}
   <div class="btns" style="margin-top:10px"><button class="ghost" onclick="moreCat()">Add a category</button></div></div>
   <div class="btns"><button onclick="saveSetup()">${first ? "Start" : "Save"}</button></div>`;
 }
@@ -469,7 +474,11 @@ function addGoal(kind) {
   const c = current();
   S[kind === "goal" ? "goals" : "debts"].push({id: uid(), name, total, each, have: 0, from: c ? c.p.key : S.payday}); save(); render();
 }
-function moreCat() { readCats(); S.cats.push({id: uid(), name: "", plan: 0}); render(); }
+function moreCat() {
+  readCats(); const typed = ["sf", "st", "sd", "sp", "sb"].map(i => [i, $("#" + i).value]);
+  S.cats.push({id: uid(), name: "", plan: 0}); render(true);
+  typed.forEach(([i, v]) => { $("#" + i).value = v; }); $("#tw").classList.toggle("hide", $("#sf").value !== "twice");
+}
 function readCats() {
   document.querySelectorAll("[data-cn]").forEach(e => { S.cats[+e.dataset.cn].name = e.value.trim(); });
   document.querySelectorAll("[data-cp]").forEach(e => { S.cats[+e.dataset.cp].plan = num(e.value); });
